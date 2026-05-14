@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080808;color:#f5f5f5;font-family:'Inter',system-ui,sans-serif;overflow-x:hidden}
+:root{--gold:#c9a84c;--gold-l:#e2c06e;--gold-dim:rgba(201,168,76,.15);--silver:#9aa0ac;--silver-l:#c8cdd6;--charcoal:#111;--charcoal2:#1a1a1a;--glass:rgba(255,255,255,.04);--glass-b:rgba(201,168,76,.18)}
+::-webkit-scrollbar{width:3px}::-webkit-scrollbar-thumb{background:var(--gold)}
+a{text-decoration:none;color:inherit}
+/* NAV */
+nav{position:sticky;top:0;z-index:100;background:rgba(8,8,8,.95);backdrop-filter:blur(16px);border-bottom:1px solid var(--glass-b);padding:.8rem 1.5rem;display:flex;align-items:center;justify-content:space-between}
+.logo{font-size:1.4rem;font-weight:900;letter-spacing:.08em;color:var(--gold);text-shadow:0 0 16px rgba(201,168,76,.4)}
+.logo span{color:#f5f5f5}
+.nav-links{display:flex;gap:1.5rem;align-items:center}
+.nav-links a{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--silver-l);transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-book{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080808 !important;padding:.4rem 1rem;border-radius:3px;font-weight:700 !important}
+/* HERO */
+.hero{position:relative;height:440px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.85)),url('https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=1200&q=80')center/cover;animation:hzoom 14s ease-in-out infinite alternate}
+@keyframes hzoom{from{transform:scale(1.05)}to{transform:scale(1.0)}}
+.hero-grad{position:absolute;bottom:0;left:0;right:0;height:120px;background:linear-gradient(transparent,#080808)}
+.hero-content{position:relative;z-index:2;text-align:center;padding:0 1rem}
+.hero-badge{display:inline-block;background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(8px);padding:.3rem 1rem;border-radius:2px;font-size:.65rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.8rem;animation:fiu .6s ease .2s both}
+.hero h1{font-size:clamp(1.8rem,5vw,3.2rem);font-weight:900;letter-spacing:.03em;line-height:1.05;text-shadow:0 2px 20px rgba(0,0,0,.6);animation:fiu .6s ease .4s both}
+.gold{color:var(--gold)}
+.hero-sub{color:var(--silver-l);font-size:.95rem;letter-spacing:.08em;margin:.6rem 0 .4rem;animation:fiu .6s ease .6s both}
+.rotator{height:1.6rem;overflow:hidden;margin:.3rem 0 1.2rem;animation:fiu .6s ease .7s both}
+.rotator-inner{display:flex;flex-direction:column;animation:rot 8s linear infinite}
+.rotator-inner span{height:1.6rem;display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+@keyframes rot{0%,15%{transform:translateY(0)}20%,35%{transform:translateY(-1.6rem)}40%,55%{transform:translateY(-3.2rem)}60%,75%{transform:translateY(-4.8rem)}80%,95%{transform:translateY(-6.4rem)}100%{transform:translateY(-8rem)}}
+.hero-btns{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;animation:fiu .6s ease .9s both}
+.btn-p{background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080808;padding:.65rem 1.6rem;font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;border-radius:3px;transition:all .25s;box-shadow:0 3px 16px rgba(201,168,76,.3)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 24px rgba(201,168,76,.5)}
+.btn-o{border:1.5px solid var(--glass-b);background:var(--glass);backdrop-filter:blur(8px);color:#f5f5f5;padding:.65rem 1.6rem;font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:3px;transition:all .25s}
+.btn-o:hover{border-color:var(--gold);color:var(--gold);transform:translateY(-2px)}
+@keyframes fiu{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+/* SECTIONS */
+section{padding:3.5rem 1.5rem}
+.s-label{font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:.5rem}
+.s-title{font-size:clamp(1.5rem,3.5vw,2.4rem);font-weight:900;letter-spacing:.03em;line-height:1.1}
+.divider{width:50px;height:2px;background:linear-gradient(90deg,var(--gold),transparent);margin:.8rem 0}
+/* ABOUT */
+.about{background:var(--charcoal)}
+.about-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:center}
+.about-img{position:relative;border-radius:6px;overflow:hidden}
+.about-img img{width:100%;height:340px;object-fit:cover;border-radius:6px;display:block}
+.about-border{position:absolute;top:.6rem;left:.6rem;right:-.6rem;bottom:-.6rem;border:1px solid var(--glass-b);border-radius:6px;pointer-events:none}
+.about-text p{font-size:.88rem;line-height:1.8;color:var(--silver-l);margin-bottom:.9rem}
+.about-text p strong{color:var(--gold)}
+.counters{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+.c-card{background:var(--glass);border:1px solid var(--glass-b);border-radius:6px;padding:1.1rem;text-align:center;transition:border-color .3s,box-shadow .3s}
+.c-card:hover{border-color:var(--gold);box-shadow:0 0 18px var(--gold-dim)}
+.c-num{font-size:2rem;font-weight:900;color:var(--gold);letter-spacing:.04em;line-height:1}
+.c-lbl{font-size:.65rem;color:var(--silver);letter-spacing:.12em;text-transform:uppercase;margin-top:.25rem}
+/* SERVICES */
+.services{background:#080808}
+.services-inner{max-width:1100px;margin:0 auto}
+.svc-header{text-align:center;margin-bottom:2.5rem}
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.2rem}
+.svc-card{background:var(--charcoal2);border:1px solid rgba(255,255,255,.06);border-radius:8px;padding:1.5rem 1.2rem;position:relative;overflow:hidden;transition:all .35s;cursor:default}
+.svc-card::before{content:'';position:absolute;inset:0;background:linear-gradient(135deg,var(--gold-dim),transparent);opacity:0;transition:opacity .35s}
+.svc-card:hover{transform:translateY(-5px);border-color:var(--gold);box-shadow:0 10px 30px rgba(201,168,76,.12)}
+.svc-card:hover::before{opacity:1}
+.svc-icon{font-size:1.5rem;margin-bottom:.7rem;display:block}
+.svc-name{font-size:1.1rem;font-weight:800;letter-spacing:.04em;color:#f5f5f5;margin-bottom:.4rem}
+.svc-desc{font-size:.78rem;color:var(--silver);line-height:1.6}
+.svc-line{position:absolute;bottom:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-l));transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.svc-card:hover .svc-line{transform:scaleX(1)}
+/* REVIEWS */
+.reviews{background:var(--charcoal);overflow:hidden}
+.reviews-inner{max-width:1100px;margin:0 auto}
+.stars{display:flex;gap:.25rem;color:var(--gold);font-size:1.1rem;justify-content:center;margin-top:.4rem}
+.track-wrap{overflow:hidden;position:relative;margin-top:2rem}
+.track-wrap::before,.track-wrap::after{content:'';position:absolute;top:0;bottom:0;width:60px;z-index:2;pointer-events:none}
+.track-wrap::before{left:0;background:linear-gradient(to right,var(--charcoal),transparent)}
+.track-wrap::after{right:0;background:linear-gradient(to left,var(--charcoal),transparent)}
+.track{display:flex;gap:1.2rem;animation:scroll 36s linear infinite;width:max-content}
+.track:hover{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.r-card{background:var(--charcoal2);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:1.4rem;min-width:270px;max-width:270px}
+.r-stars{color:var(--gold);font-size:.8rem;margin-bottom:.7rem}
+.r-text{font-size:.8rem;line-height:1.65;color:var(--silver-l);font-style:italic;margin-bottom:.9rem}
+.r-author{font-size:.72rem;font-weight:700;color:var(--gold)}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.2rem;margin-top:2rem}
+.feat-card{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(8px);border-radius:8px;padding:1.5rem;position:relative}
+.feat-card::before{content:'"';position:absolute;top:.6rem;left:1rem;font-size:3rem;color:var(--gold);opacity:.25;line-height:1;font-family:Georgia,serif}
+.feat-q{font-size:.83rem;line-height:1.7;color:#f5f5f5;font-style:italic;padding-top:.8rem;margin-bottom:.8rem}
+.feat-n{font-size:.72rem;font-weight:700;color:var(--gold)}
+/* BARBERS */
+.barbers{background:#080808}
+.barbers-inner{max-width:1000px;margin:0 auto}
+.b-header{text-align:center;margin-bottom:2.5rem}
+.b-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem}
+.b-card{background:var(--charcoal2);border:1px solid rgba(255,255,255,.07);border-radius:10px;overflow:hidden;transition:all .35s}
+.b-card:hover{transform:translateY(-6px);box-shadow:0 16px 50px rgba(201,168,76,.1);border-color:var(--gold)}
+.b-img{height:240px;overflow:hidden;position:relative}
+.b-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.b-card:hover .b-img img{transform:scale(1.05)}
+.b-overlay{position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(8,8,8,.7))}
+.b-info{padding:1.3rem}
+.b-name{font-size:1.4rem;font-weight:900;letter-spacing:.05em;color:#f5f5f5}
+.b-role{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+.b-bio{font-size:.78rem;color:var(--silver);line-height:1.6;margin-bottom:1rem}
+.book-btn{display:block;width:100%;background:linear-gradient(135deg,var(--gold),var(--gold-l));color:#080808;padding:.65rem;border-radius:4px;font-size:.7rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:center;transition:all .25s}
+.book-btn:hover{box-shadow:0 3px 16px rgba(201,168,76,.35);transform:translateY(-1px)}
+/* GALLERY */
+.gallery{background:var(--charcoal)}
+.gallery-inner{max-width:1100px;margin:0 auto}
+.g-header{text-align:center;margin-bottom:2rem}
+.g-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}
+.g-grid .g0{grid-column:span 2}
+.g-item{position:relative;overflow:hidden;border-radius:5px;cursor:pointer}
+.g-item img{width:100%;height:180px;object-fit:cover;display:block;transition:transform .5s}
+.g-item:hover img{transform:scale(1.07)}
+.g-overlay{position:absolute;inset:0;background:rgba(201,168,76,.1);opacity:0;transition:opacity .35s;display:flex;align-items:center;justify-content:center}
+.g-item:hover .g-overlay{opacity:1}
+.g-tag{background:rgba(8,8,8,.85);border:1px solid var(--gold);color:var(--gold);padding:.3rem .7rem;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;border-radius:2px}
+/* BOOKING */
+.booking{background:#080808;position:relative;overflow:hidden}
+.booking::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(201,168,76,.05),transparent 70%)}
+.booking-inner{max-width:800px;margin:0 auto;text-align:center;position:relative;z-index:1}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:.8rem;margin:1.5rem 0}
+.badge{background:var(--glass);border:1px solid var(--glass-b);backdrop-filter:blur(8px);padding:.45rem .9rem;border-radius:3px;font-size:.7rem;font-weight:600;color:var(--silver-l);letter-spacing:.05em}
+.badge .ck{color:var(--gold)}
+.book-box{background:var(--charcoal2);border:1px solid var(--glass-b);border-radius:10px;padding:2rem;margin-top:2rem}
+.book-box p{color:var(--silver);font-size:.85rem;line-height:1.7;margin-bottom:1.2rem}
+.book-actions{display:flex;flex-wrap:wrap;gap:.8rem;justify-content:center}
+/* CONTACT */
+.contact{background:var(--charcoal)}
+.contact-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;align-items:start}
+.c-items{margin-top:1.5rem;display:flex;flex-direction:column;gap:1.2rem}
+.c-item{display:flex;gap:.9rem;align-items:flex-start}
+.c-icon{width:38px;height:38px;min-width:38px;background:var(--gold-dim);border:1px solid var(--glass-b);border-radius:5px;display:flex;align-items:center;justify-content:center;font-size:.9rem;color:var(--gold)}
+.c-itext strong{display:block;font-size:.65rem;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:.15rem}
+.c-itext span{font-size:.82rem;color:var(--silver-l);line-height:1.5}
+.map{border-radius:8px;overflow:hidden;border:1px solid var(--glass-b);height:380px}
+.map iframe{width:100%;height:100%;border:none;display:block}
+.c-btns{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+/* FOOTER */
+footer{background:#080808;border-top:1px solid rgba(201,168,76,.1);padding:2.5rem 1.5rem}
+.foot-inner{max-width:1100px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:1.5rem}
+.foot-logo{font-size:1.5rem;font-weight:900;color:var(--gold);letter-spacing:.08em}
+.foot-nav{display:flex;gap:1.5rem;flex-wrap:wrap;justify-content:center}
+.foot-nav a{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--silver);transition:color .2s}
+.foot-nav a:hover{color:var(--gold)}
+.foot-copy{font-size:.68rem;color:var(--silver);text-align:center;letter-spacing:.05em}
+.foot-copy strong{color:var(--gold);font-style:italic}
+@media(max-width:700px){
+  .about-inner,.contact-inner{grid-template-columns:1fr}
+  .g-grid{grid-template-columns:1fr 1fr}
+  .g-grid .g0{grid-column:span 1}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">O&amp;<span>A</span> Dominican Barbershop</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#barbers">Barbers</a>
+    <a href="#booking" class="nav-book">Book Now</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grad"></div>
+  <div class="hero-content">
+    <div class="hero-badge">★ Merrick, New York ★</div>
+    <h1>Merrick's Premier<br><span class="gold">Dominican Barbershop</span></h1>
+    <p class="hero-sub">Precision Fades. Clean Cuts. Real Barbers.</p>
+    <div class="rotator">
+      <div class="rotator-inner">
+        <span>Skin Fades</span>
+        <span>Beard Lineups</span>
+        <span>Kids Cuts</span>
+        <span>Luxury Grooming</span>
+        <span>Hot Towel Experience</span>
+        <span>Skin Fades</span>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#booking" class="btn-p">Book Appointment</a>
+      <a href="#services" class="btn-o">View Services</a>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-img">
+      <div class="about-border"></div>
+      <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=700&q=80" alt="O&A Barbershop interior" loading="lazy"/>
+    </div>
+    <div class="about-text">
+      <p class="s-label">Our Story</p>
+      <h2 class="s-title">More Than A Haircut —<br><span class="gold">It's An Experience</span></h2>
+      <div class="divider"></div>
+      <p>At <strong>O&A Dominican Barbershop</strong>, we've built more than a place to get a cut. Our barbers bring <strong>NYC-level precision</strong> to the heart of Merrick, delivering elite fades, beard work, and grooming that keeps clients coming back.</p>
+      <p>Known for <strong>unmatched attention to detail</strong>, clients travel from across Long Island for that perfect finish. <strong>Consistent. Professional. Every single time.</strong></p>
+      <p>A <strong>family-friendly atmosphere</strong> rooted in Dominican culture — warm, welcoming, and filled with good energy. Clean environment, modern music, comfortable seating, and complimentary coffee on us.</p>
+      <div class="counters">
+        <div class="c-card"><div class="c-num" id="r1">0</div><div class="c-lbl">5-Star Reviews</div></div>
+        <div class="c-card"><div class="c-num" id="r2">0</div><div class="c-lbl">Years Experience</div></div>
+        <div class="c-card"><div class="c-num">10K+</div><div class="c-lbl">Fresh Cuts</div></div>
+        <div class="c-card"><div class="c-num">500+</div><div class="c-lbl">Loyal Clients</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="services-inner">
+    <div class="svc-header">
+      <p class="s-label">What We Offer</p>
+      <h2 class="s-title">Premium <span class="gold">Services</span></h2>
+      <div class="divider" style="margin:1rem auto"></div>
+    </div>
+    <div class="svc-grid" id="svcGrid"></div>
+  </div>
+</section>
+
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div style="text-align:center">
+      <p class="s-label">What People Say</p>
+      <h2 class="s-title">146+ <span class="gold">5-Star Reviews</span></h2>
+      <div class="stars">★★★★★</div>
+    </div>
+    <div class="track-wrap">
+      <div class="track" id="rtrack"></div>
+    </div>
+    <div class="feat" id="featRev"></div>
+  </div>
+</section>
+
+<section class="barbers" id="barbers">
+  <div class="barbers-inner">
+    <div class="b-header">
+      <p class="s-label">Our Team</p>
+      <h2 class="s-title">Meet The <span class="gold">Barbers</span></h2>
+      <div class="divider" style="margin:1rem auto"></div>
+    </div>
+    <div class="b-grid" id="bGrid"></div>
+  </div>
+</section>
+
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="g-header">
+      <p class="s-label">Fresh Cuts Daily</p>
+      <h2 class="s-title">The <span class="gold">Gallery</span></h2>
+      <div class="divider" style="margin:1rem auto"></div>
+      <p style="color:var(--silver);font-size:.82rem">Follow us <a href="https://www.instagram.com/oadominicanbarbers" target="_blank" style="color:var(--gold)">@oadominicanbarbers</a> for daily cuts</p>
+    </div>
+    <div class="g-grid" id="gGrid"></div>
+  </div>
+</section>
+
+<section class="booking" id="booking">
+  <div class="booking-inner">
+    <p class="s-label">Ready To Look Sharp?</p>
+    <h2 class="s-title">Get Sharp <span class="gold">Today</span></h2>
+    <div class="divider" style="margin:1rem auto"></div>
+    <div class="badges">
+      <div class="badge"><span class="ck">✓</span> On-Time Appointments</div>
+      <div class="badge"><span class="ck">✓</span> Professional Barbers</div>
+      <div class="badge"><span class="ck">✓</span> Premium Experience</div>
+      <div class="badge"><span class="ck">✓</span> Walk-Ins Welcome</div>
+    </div>
+    <div class="book-box">
+      <p>Book directly through our scheduling platform. Choose your barber, select a service, and pick a time that works for you. Fast, easy, and confirmed instantly.</p>
+      <div class="book-actions">
+        <a href="https://www.fresha.com" target="_blank" class="btn-p">📅 Book Online Now</a>
+        <a href="tel:+1" class="btn-o">📞 Call To Book</a>
+      </div>
+      <p style="margin-top:1.2rem;font-size:.7rem;color:var(--silver)">✂ 1817 Merrick Ave #308, Merrick, NY 11566</p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="s-label">Find Us</p>
+      <h2 class="s-title">Visit <span class="gold">O&A</span></h2>
+      <div class="divider"></div>
+      <div class="c-items">
+        <div class="c-item"><div class="c-icon">📍</div><div class="c-itext"><strong>Address</strong><span>1817 Merrick Ave #308<br>Merrick, NY 11566</span></div></div>
+        <div class="c-item"><div class="c-icon">📸</div><div class="c-itext"><strong>Instagram</strong><span><a href="https://www.instagram.com/oadominicanbarbers" target="_blank" style="color:var(--gold)">@oadominicanbarbers</a></span></div></div>
+        <div class="c-item"><div class="c-icon">🕐</div><div class="c-itext"><strong>Hours</strong><span>Mon–Fri: 9am–7pm · Sat: 8am–6pm · Sun: 9am–4pm</span></div></div>
+      </div>
+      <div class="c-btns">
+        <a href="tel:+1" class="btn-p">📞 Call Now</a>
+        <a href="https://maps.google.com/?q=1817+Merrick+Ave,Merrick,NY+11566" target="_blank" class="btn-o">🗺 Directions</a>
+        <a href="https://www.instagram.com/oadominicanbarbers" target="_blank" class="btn-o">📸 Instagram</a>
+      </div>
+    </div>
+    <div class="map">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3022.5!2d-73.5533!3d40.6598!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c27d8b3e000001%3A0x1!2s1817+Merrick+Ave%2C+Merrick%2C+NY+11566!5e0!3m2!1sen!2sus!4v1" allowfullscreen loading="lazy" title="Map"></iframe>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-logo">O&A Dominican Barbershop</div>
+    <nav class="foot-nav">
+      <a href="#about">About</a><a href="#services">Services</a><a href="#barbers">Barbers</a><a href="#gallery">Gallery</a><a href="#booking">Book</a><a href="#contact">Contact</a>
+    </nav>
+    <p class="foot-copy">© 2025 O&A Dominican Barbershop · Merrick, NY<br><strong>Built for confidence.</strong></p>
+  </div>
+</footer>
+
+<script>
+// Services
+const svcs=[
+  {i:'✂',n:'Skin Fade',d:'Our signature. Zero to any length with surgical precision — clean blends every time.'},
+  {i:'💈',n:'Taper Fade',d:'Classic, clean, and timeless. The taper that suits any style or occasion.'},
+  {i:'🪒',n:'Beard Lineup',d:'Sharp lines, defined edges, and clean shape-up to frame your face perfectly.'},
+  {i:'👶',n:'Kids Haircuts',d:'Patient, gentle, and professional. Your little ones will leave looking fresh.'},
+  {i:'⚡',n:'Shape Up',d:'Crisp hairline and defined edges — the finishing touch that makes any cut elite.'},
+  {i:'✨',n:'Scissor Cut',d:'Textured, detailed scissor work for natural looks and curly hair styling.'},
+  {i:'🔥',n:'Hot Towel Shave',d:'Hot towel prep, premium foam, straight razor finish. Pure indulgence.'},
+  {i:'👑',n:'Full Grooming',d:'The complete package — cut, fade, beard, and hot towel. Walk out a new man.'},
+];
+const sg=document.getElementById('svcGrid');
+svcs.forEach(s=>{sg.innerHTML+=`<div class="svc-card"><span class="svc-icon">${s.i}</span><div class="svc-name">${s.n}</div><p class="svc-desc">${s.d}</p><div class="svc-line"></div></div>`});
+
+// Reviews carousel
+const revs=[
+  {t:"Best barbershop in Nassau County. I've been going for 3 years and never had a bad cut.",a:"Mike D."},
+  {t:"The attention to detail here is unreal. My fade was absolutely perfect.",a:"Anthony R."},
+  {t:"Always on time, always professional. These guys take pride in their work.",a:"James L."},
+  {t:"Perfect fades every single time. Consistent quality that keeps me coming back.",a:"Tyler W."},
+  {t:"Professional, welcoming atmosphere. Best barbers I've ever had.",a:"Kevin S."},
+  {t:"Worth the drive from anywhere on Long Island. Trust me.",a:"Luis M."},
+  {t:"Great with my son. Patient, fun, and gave him the cleanest cut.",a:"Sandra T."},
+  {t:"Super clean atmosphere. Modern, comfortable, and always fresh.",a:"Brian H."},
+  {t:"NYC-level cuts right here in Merrick. Doesn't get better than this.",a:"Danny P."},
+  {t:"The hot towel shave experience is elite. Felt brand new walking out.",a:"George N."},
+];
+const rt=document.getElementById('rtrack');
+[...revs,...revs].forEach(r=>{rt.innerHTML+=`<div class="r-card"><div class="r-stars">★★★★★</div><p class="r-text">"${r.t}"</p><div class="r-author">${r.a} · Google Review ✓</div></div>`});
+
+// Featured quotes
+const feats=[
+  {q:"Orlando is probably the best barber I've ever been to. My fade was cleaner than anything I've gotten in the city.",n:"Jason R., Merrick NY"},
+  {q:"Best fades on Long Island. Period. I drive 30 minutes each way and it's worth every minute.",n:"Marcus T., Garden City NY"},
+  {q:"NYC-quality cuts at fair prices. The atmosphere is incredible — clean, welcoming, and professional.",n:"David L., Freeport NY"},
+  {q:"I won't let anyone else touch my hair. These guys are consistent, skilled, and genuinely care.",n:"Carlos M., Bellmore NY"},
+];
+const fr=document.getElementById('featRev');
+feats.forEach(f=>{fr.innerHTML+=`<div class="feat-card"><p class="feat-q">${f.q}</p><div class="feat-n">— ${f.n}</div></div>`});
+
+// Barbers
+const barbers=[
+  {n:'Orlando',r:'Master Barber & Co-Owner',b:'Over a decade behind the chair. Known for surgical precision, consistency, and an unmatched eye for detail. Clients travel across Long Island to sit in his chair.',img:'https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?w=600&q=80'},
+  {n:'Ambiorix',r:'Senior Barber & Co-Owner',b:'A craftsman with years of experience in fades, beard work, and classic cuts. Brings energy, skill, and Dominican grooming culture to every single cut.',img:'https://images.unsplash.com/photo-1560250097-0b93528c311a?w=600&q=80'},
+  {n:'Team O&A',r:'The Full Crew',b:'Every barber on our team is trained to deliver the same elite standard. No matter who cuts your hair, the result is always fresh, clean, and consistent. That\'s the O&A promise.',img:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80'},
+];
+const bg=document.getElementById('bGrid');
+barbers.forEach(b=>{bg.innerHTML+=`<div class="b-card"><div class="b-img"><img src="${b.img}" alt="${b.n}" loading="lazy"/><div class="b-overlay"></div></div><div class="b-info"><div class="b-name">${b.n}</div><div class="b-role">${b.r}</div><p class="b-bio">${b.b}</p><a href="#booking" class="book-btn">Book With ${b.n==='Team O&A'?'Us':b.n}</a></div></div>`});
+
+// Gallery
+const imgs=[
+  {u:'https://images.unsplash.com/photo-1605497788044-5a32c7078486?w=800&q=80',l:'Skin Fade',wide:true},
+  {u:'https://images.unsplash.com/photo-1621605815971-fbc98d665033?w=600&q=80',l:'Taper Fade'},
+  {u:'https://images.unsplash.com/photo-1599351431202-1e0f0137899a?w=600&q=80',l:'Beard Lineup'},
+  {u:'https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=800&q=80',l:'Full Service',wide:true},
+  {u:'https://images.unsplash.com/photo-1622296089863-eb7fc530daa8?w=600&q=80',l:'Shape Up'},
+  {u:'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=600&q=80',l:'Classic Cut'},
+];
+const gg=document.getElementById('gGrid');
+imgs.forEach(img=>{gg.innerHTML+=`<div class="g-item${img.wide?' g0':''}"><img src="${img.u}" alt="${img.l}" loading="lazy"/><div class="g-overlay"><span class="g-tag">${img.l}</span></div></div>`});
+
+// Counters
+function animCounter(el,target,suffix=''){
+  let start=null;
+  const step=ts=>{if(!start)start=ts;const p=Math.min((ts-start)/1600,1);const ease=1-Math.pow(1-p,3);el.textContent=Math.round(ease*target)+(suffix);if(p<1)requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+const obs=new IntersectionObserver(entries=>{entries.forEach(e=>{if(e.isIntersecting){animCounter(document.getElementById('r1'),146,'+');animCounter(document.getElementById('r2'),10,'+');obs.disconnect()}})},{threshold:0.5});
+obs.observe(document.getElementById('r1'));
+
+// Smooth scroll
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{const t=document.querySelector(a.getAttribute('href'));if(t){e.preventDefault();t.scrollIntoView({behavior:'smooth'})}})});
+</script>
+</body>
+</html>
